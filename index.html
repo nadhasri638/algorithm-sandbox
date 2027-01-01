@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Algorithm Sandbox</title>
+  <style>
+    .controls label {
+       display: inline-flex;
+       align-items: center;
+       gap: 8px;
+}
+    .controls input[type="range"] {
+       margin: 0;
+       vertical-align: middle;
+}
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      margin: 0;
+    }
+    .controls, .telemetry {
+      display: flex;
+      gap: 15px;
+      background: #1e293b;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+      width: min(800px, 95vw);
+      justify-content: center;
+      box-sizing: border-box;
+    }
+    button, select, input {
+      background: #334155;
+      color: white;
+      border: 1px solid #475569;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover { background: #475569; }
+    button.primary { background: #3b82f6; border-color: #2563eb; }
+    .metric { font-size: 0.9rem; }
+    .metric span { font-weight: bold; color: #38bdf8; font-size: 1.1rem; }
+    .warning { color: #f87171 !important; }
+    canvas {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      max-width: 95vw;
+      height: auto;
+    }
+    .controls select {
+      max-width: 280px;
+    }
+    .controls input[type="range"] {
+     width: 100px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>QuickSort Bottleneck Sandbox</h2>
+
+  <!-- Parameter Tweaks -->
+  <div class="controls">
+    <label>Size: <input type="range" id="sizeSlider" min="10" max="60" value="25"></label>
+    <label>Data Pattern:
+      <select id="patternSelect">
+        <option value="random">Random (Average Case O(n log n))</option>
+        <option value="sorted">Already Sorted (Worst-Case O(n²) Bottleneck)</option>
+        <option value="reversed">Reverse Sorted (Worst-Case O(n²) Bottleneck)</option>
+      </select>
+    </label>
+    <button id="generateBtn">Reset & Generate</button>
+  </div>
+
+  <!-- Execution Stepper -->
+  <div class="controls">
+    <button id="stepBackBtn">◀ Step Back</button>
+    <button id="playPauseBtn" class="primary">▶ Play</button>
+    <button id="stepForwardBtn">Step Forward ▶</button>
+    <label>Speed: <input type="range" id="speedSlider" min="10" max="500" value="100"></label>
+  </div>
+
+  <!-- Bottleneck Telemetry -->
+  <div class="telemetry">
+    <div class="metric">Step: <span id="stepCount">0 / 0</span></div>
+    <div class="metric">Comparisons: <span id="compCount">0</span></div>
+    <div class="metric">Swaps: <span id="swapCount">0</span></div>
+    <div class="metric">Max Call Stack Depth: <span id="depthCount">0</span></div>
+  </div>
+
+  <canvas id="sandboxCanvas" width="800" height="400"></canvas>
+
+  <script src="sandbox.js"></script>
+</body>
+</html>
